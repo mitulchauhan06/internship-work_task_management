@@ -1,0 +1,56 @@
+import React from 'react'
+
+const TaskCard = ({title , priority , task , onDelete }) => {
+    //this component will be used to display individual tasks in the task board
+      console.log("TaskCard props:", { title, priority, task });
+
+
+     const actualPriority = priority || task?.priority || 'low';
+    // this is the class for change the border based on the priority
+    const priorityColors = {
+        low: 'border-green-500',
+        medium: 'border-yellow-500',
+        high: "border-red-500"
+    };
+
+    //now we create the class for change the background color of the taskcard based on the taskstatus
+     const StatusColor = {
+      todo: "bg-yellow-100",
+      inprogress:"bg-blue-100",
+      completed:"bg-green-100"
+
+     };
+
+     //below that , get the correct class
+     const bgColor = StatusColor[task.status] || 'bg-white';
+
+    //this is use to handle the delete action
+    // this is local warapper function
+     const handleDelete = () => {
+      onDelete(task.id); // delegate to parent
+      
+     }
+   
+    
+
+
+  return (
+     <div className={`border-l-4 p-3 ${bgColor} rounded shadow mb-4 ${priorityColors[actualPriority]}`}>
+      <h3 className='font-semibold text-gray-800'>{title}</h3>
+      <p className='text-sm text-gray-500 capitalize'>Priority: {actualPriority}</p>
+
+      
+
+      {/*show the trash button   */}
+      
+    <button
+    onClick={handleDelete}
+    className='ml-2 px-2 py-1 bg-red-500  text-white text-sm rounded hover:bg-red-600'>
+      Delete
+    </button>
+
+    </div>
+  )
+}
+
+export default TaskCard
